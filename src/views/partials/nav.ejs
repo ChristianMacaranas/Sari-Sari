@@ -1,6 +1,6 @@
-<header class="topbar">
-  <div class="topbar-brand">🏪 Sari-Sari POS</div>
-  <nav class="topbar-nav">
+<aside class="sidebar">
+  <div class="sidebar-brand">🏪 Sari-Sari POS</div>
+  <nav class="sidebar-nav">
     <% if (currentUser && currentUser.role === 'admin') { %>
       <a href="/admin/dashboard">Dashboard</a>
       <a href="/admin/products">Products</a>
@@ -12,14 +12,24 @@
       <a href="/pos/inventory">Inventory</a>
     <% } %>
   </nav>
-  <div class="topbar-user">
+  <div class="sidebar-user">
     <% if (currentUser) { %>
-      <span><%= currentUser.fullName %> (<%= currentUser.role === 'admin' ? 'Admin' : 'Sales Rep' %>)</span>
+      <span class="sidebar-user-name"><%= currentUser.fullName %></span>
+      <span><%= currentUser.role === 'admin' ? 'Admin' : 'Sales Rep' %></span>
       <form method="POST" action="/logout" class="inline-form">
         <button type="submit" class="link-button">Logout</button>
       </form>
     <% } %>
   </div>
-</header>
+</aside>
+<script>
+  document.querySelectorAll('.sidebar-nav a').forEach(function (link) {
+    var href = link.getAttribute('href');
+    var path = window.location.pathname;
+    if (path === href || (href !== '/admin/dashboard' && href !== '/pos' && path.indexOf(href) === 0)) {
+      link.classList.add('active');
+    }
+  });
+</script>
 <% if (flash && flash.success) { %><div class="alert alert-success"><%= flash.success %></div><% } %>
 <% if (flash && flash.error) { %><div class="alert alert-error"><%= flash.error %></div><% } %>
